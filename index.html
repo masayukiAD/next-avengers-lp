@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT AVENGERS｜豊田市の現場に潜る1ヶ月</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* メイン: 墨色（茶味を帯びた濃色） */
+  --ink: #2C2418;
+  --ink-soft: #4A3F2E;
+  --ink-mute: #7A6F5C;
+
+  /* 背景: 古地図クリーム */
+  --paper: #F4ECDC;
+  --paper-deep: #EDE2CC;
+  --paper-light: #FAF4E5;
+
+  /* アクセント: 判子の朱 */
+  --vermilion: #B5462E;
+  --vermilion-deep: #8F3520;
+  --vermilion-light: rgba(181, 70, 46, 0.12);
+
+  /* セカンダリ: 地形の青緑 */
+  --moss: #5C7B6B;
+  --moss-deep: #3D5749;
+  --moss-light: rgba(92, 123, 107, 0.15);
+
+  /* 補助 */
+  --kraft: #C9B894;
+  --border: #C9B894;
+  --shadow: rgba(44, 36, 24, 0.12);
+
+  /* タイポ */
+  --font-jp: 'Zen Kaku Gothic New', sans-serif;
+  --font-jp-serif: 'Shippori Mincho', serif;
+  --font-num: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --fs-hero: clamp(34px, 6.5vw, 76px);
+  --fs-section: clamp(26px, 4vw, 40px);
+  --fs-body: clamp(15px, 1.6vw, 17px);
+  --fs-small: clamp(12px, 1.3vw, 13px);
+
+  --lh-heading: 1.35;
+  --lh-body: 1.95;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-jp);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: var(--lh-body);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 古地図風の背景パターン（等高線をうっすら） */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse 1200px 800px at 15% 20%, rgba(92, 123, 107, 0.05), transparent),
+    radial-gradient(ellipse 900px 700px at 85% 75%, rgba(181, 70, 46, 0.04), transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============= ヘッダー ============= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 16px 24px;
+  background: rgba(244, 236, 220, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: var(--font-jp-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-mark {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  position: relative;
+}
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+.header-cta {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 10px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+.header-cta:hover { background: var(--vermilion); }
+
+@media (max-width: 640px) {
+  .header-cta { display: none; }
+}
+
+/* ============= ファーストビュー ============= */
+.hero {
+  min-height: 100vh;
+  padding: 140px 24px 80px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* 古地図風の等高線（SVG背景） */
+.hero-map-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--vermilion);
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-tag::before {
+  content: '';
+  width: 32px;
+  height: 1px;
+  background: var(--vermilion);
+}
+
+.hero-title {
+  font-family: var(--font-jp-serif);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+.hero-title .accent {
+  color: var(--vermilion);
+  position: relative;
+  display: inline-block;
+}
+.hero-title .accent::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--vermilion);
+  opacity: 0.4;
+}
+.hero-title .small {
+  font-size: 0.55em;
+  font-weight: 500;
+  display: block;
+  margin-top: 16px;
+  color: var(--ink-soft);
+  letter-spacing: 0.05em;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 2;
+  color: var(--ink-soft);
+  margin-bottom: 48px;
+  max-width: 640px;
+}
+
+.hero-cta-area {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--ink);
+  color: var(--paper-light);
+  padding: 22px 40px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 4px;
+  box-shadow: 0 6px 24px rgba(44, 36, 24, 0.2);
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.cta-primary:hover {
+  background: var(--vermilion);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(181, 70, 46, 0.35);
+}
+.cta-primary svg { transition: transform 0.3s; }
+.cta-primary:hover svg { transform: translateX(4px); }
+
+.cta-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-mute);
+  letter-spacing: 0.05em;
+}
+.cta-meta strong { color: var(--vermilion); font-weight: 500; }
+
+/* ヒーローの数字スタンプ */
+.hero-stamps {
+  margin-top: 80px;
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.stamp {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stamp-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.stamp-value {
+  font-family: var(--font-num);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stamp-value .unit {
+  font-size: 0.55em;
+  color: var(--ink-soft);
+  margin-left: 6px;
+  font-weight: 500;
+}
+
+/* ============= 課題提起（探検家への呼びかけ） ============= */
+.call {
+  padding: 120px 24px;
+  background: var(--paper-deep);
+  position: relative;
+}
+.call::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border), transparent);
+}
+
+.call-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.call-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--vermilion);
+  margin-bottom: 24px;
+  display: inline-block;
+}
+
+.call-title {
+  font-family: var(--font-jp-serif);
+  font-size: clamp(24px, 3.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 40px;
+  color: var(--ink);
+}
+
+.call-body {
+  font-size: clamp(15px, 1.7vw, 17px);
+  line-height: 2.2;
+  color: var(--ink-soft);
+}
+.call-body p + p { margin-top: 24px; }
+.call-body strong {
+  color: var(--ink);
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, rgba(181, 70, 46, 0.15) 60%);
+  padding: 0 2px;
+}
+
+/* ============= 仕組みの全体像 ============= */
+.scheme {
+  padding: 120px 24px 100px;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 80px;
+}
+.section-head .num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--vermilion);
+  letter-spacing: 0.3em;
+  display: block;
+  margin-bottom: 16px;
+}
+.section-head h2 {
+  font-family: var(--font-jp-serif);
+  font-size: var(--fs-section);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.scheme-flow {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.flow-step {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px dashed var(--kraft);
+  position: relative;
+}
+.flow-step:last-child { border-bottom: none; }
+
+.flow-num {
+  font-family: var(--font-num);
+  font-size: 56px;
+  font-weight: 800;
+  color: var(--vermilion);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  position: relative;
+}
+.flow-num::after {
+  content: attr(data-label);
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-mute);
+  letter-spacing: 0.2em;
+  margin-top: 8px;
+  font-weight: 500;
+}
+
+.flow-body h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.flow-body p {
+  color: var(--ink-soft);
+  line-height: 1.95;
+}
+.flow-body .detail {
+  margin-top: 16px;
+  padding: 16px 20px;
+  background: var(--paper-light);
+  border-left: 3px solid var(--moss);
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.85;
+}
+
+@media (max-width: 640px) {
+  .flow-step { grid-template-columns: 1fr; gap: 8px; }
+  .flow-num { font-size: 40px; }
+  .flow-num::after { display: inline-block; margin-left: 12px; margin-top: 0; vertical-align: middle; }
+}
+
+/* ============= 装備（提供物） ============= */
+.gear {
+  padding: 100px 24px;
+  background: var(--ink);
+  color: var(--paper-light);
+  position: relative;
+}
+
+.gear .section-head h2 { color: var(--paper-light); }
+.gear .section-head .num { color: var(--paper); opacity: 0.6; }
+
+.gear-list {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(244, 236, 220, 0.15);
+  border: 1px solid rgba(244, 236, 220, 0.15);
+}
+@media (max-width: 640px) {
+  .gear-list { grid-template-columns: 1fr; }
+}
+
+.gear-item {
+  background: var(--ink);
+  padding: 36px 32px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.gear-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--vermilion);
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  flex-shrink: 0;
+  margin-top: 4px;
+  border: 1px solid var(--vermilion);
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.gear-content h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--paper-light);
+}
+.gear-content p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: rgba(244, 236, 220, 0.75);
+}
+
+/* ============= 任務（最低保証） ============= */
+.mission {
+  padding: 120px 24px;
+  position: relative;
+}
+
+.mission-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background: var(--paper-light);
+  border: 1.5px solid var(--ink);
+  padding: 56px 56px 48px;
+  position: relative;
+  box-shadow: 8px 8px 0 var(--vermilion-light);
+}
+@media (max-width: 640px) {
+  .mission-card { padding: 40px 24px 32px; box-shadow: 4px 4px 0 var(--vermilion-light); }
+}
+
+.mission-stamp {
+  position: absolute;
+  top: -20px;
+  right: 40px;
+  width: 90px;
+  height: 90px;
+  background: var(--vermilion);
+  color: var(--paper-light);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-jp-serif);
+  font-weight: 800;
+  transform: rotate(-12deg);
+  box-shadow: 4px 4px 0 rgba(44, 36, 24, 0.15);
+}
+.mission-stamp .yen {
+  font-family: var(--font-num);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+}
+.mission-stamp .label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+@media (max-width: 640px) {
+  .mission-stamp { width: 72px; height: 72px; right: 20px; top: -16px; }
+  .mission-stamp .yen { font-size: 18px; }
+}
+
+.mission-head {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 20px;
+  margin-bottom: 36px;
+}
+.mission-head .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--vermilion);
+  letter-spacing: 0.25em;
+  margin-bottom: 8px;
+}
+.mission-head h2 {
+  font-family: var(--font-jp-serif);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mission-intro {
+  margin-bottom: 32px;
+  color: var(--ink-soft);
+  line-height: 2;
+}
+
+.mission-list { display: flex; flex-direction: column; gap: 24px; }
+.mission-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 20px;
+  align-items: flex-start;
+}
+.mission-num {
+  font-family: var(--font-num);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--vermilion);
+  line-height: 1;
+  padding-top: 4px;
+}
+.mission-item h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.mission-item p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.mission-footer {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--kraft);
+  font-size: 14px;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* ============= ステージゲート ============= */
+.gate {
+  padding: 100px 24px 120px;
+  background: var(--paper-deep);
+}
+
+.gate-grid {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  gap: 0;
+  align-items: stretch;
+}
+@media (max-width: 768px) {
+  .gate-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.gate-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.gate-divider svg { width: 40px; height: 40px; }
+@media (max-width: 768px) {
+  .gate-divider { transform: rotate(90deg); }
+}
+
+.gate-card {
+  background: var(--paper-light);
+  padding: 40px 32px;
+  border: 1px solid var(--border);
+  position: relative;
+}
+.gate-card.yes { border-color: var(--vermilion); }
+.gate-card.no { border-color: var(--moss); border-style: dashed; }
+
+.gate-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  padding: 4px 10px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+}
+.gate-card.yes .gate-tag { background: var(--vermilion); color: var(--paper-light); }
+.gate-card.no .gate-tag { background: var(--moss); color: var(--paper-light); }
+
+.gate-card h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.gate-card p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.9;
+}
+.gate-card ul {
+  margin-top: 16px;
+  list-style: none;
+}
+.gate-card li {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 6px 0 6px 16px;
+  position: relative;
+  line-height: 1.7;
+}
+.gate-card li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 6px;
+  height: 1px;
+  background: var(--vermilion);
+}
+
+.gate-question {
+  max-width: 720px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+.gate-question .q {
+  font-family: var(--font-jp-serif);
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.gate-question .ans {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* ============= こんな君を ============= */
+.who {
+  padding: 120px 24px;
+}
+
+.who-inner { max-width: 880px; margin: 0 auto; }
+
+.who-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--ink);
+  margin-top: 40px;
+}
+@media (max-width: 640px) { .who-grid { grid-template-columns: 1fr; } }
+
+.who-col {
+  padding: 36px 32px;
+}
+.who-col + .who-col { border-left: 1px solid var(--ink); }
+@media (max-width: 640px) {
+  .who-col + .who-col { border-left: none; border-top: 1px solid var(--ink); }
+}
+
+.who-col h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.who-col h3 .mark {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--ink);
+  color: var(--paper-light);
+  padding: 3px 8px;
+  letter-spacing: 0.15em;
+}
+
+.who-col.yes h3 .mark { background: var(--vermilion); }
+
+.who-col ul { list-style: none; }
+.who-col li {
+  padding: 10px 0 10px 24px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  position: relative;
+  line-height: 1.7;
+}
+.who-col.yes li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--vermilion);
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.who-col.no li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+}
+
+/* ============= 受け入れ企業＆スポンサー向け ============= */
+.partners {
+  padding: 100px 24px;
+  background: var(--moss);
+  color: var(--paper-light);
+}
+
+.partners-inner { max-width: 960px; margin: 0 auto; }
+
+.partners-head {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.partners-head .label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: rgba(244, 236, 220, 0.7);
+  margin-bottom: 16px;
+}
+.partners-head h2 {
+  font-family: var(--font-jp-serif);
+  font-size: clamp(22px, 3.5vw, 32px);
+  font-weight: 700;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+@media (max-width: 640px) { .partners-grid { grid-template-columns: 1fr; } }
+
+.partners-card {
+  padding: 32px;
+  background: rgba(244, 236, 220, 0.07);
+  border: 1px solid rgba(244, 236, 220, 0.2);
+}
+.partners-card h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.partners-card h3 .num {
+  font-family: var(--font-num);
+  font-size: 28px;
+  color: var(--paper-light);
+  opacity: 0.5;
+}
+.partners-card p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: rgba(244, 236, 220, 0.85);
+}
+
+.partners-cta {
+  margin-top: 48px;
+  text-align: center;
+}
+.partners-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--paper-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-size: 15px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+/* ============= FAQ ============= */
+.faq {
+  padding: 100px 24px;
+}
+
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0;
+}
+
+.faq-q {
+  font-family: var(--font-jp-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.faq-q::before {
+  content: 'Q';
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--vermilion);
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 2px;
+  padding: 2px 0;
+  line-height: 1;
+}
+
+.faq-a {
+  display: flex;
+  gap: 16px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  line-height: 1.95;
+}
+.faq-a::before {
+  content: 'A';
+  font-family: var(--font-num);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink-mute);
+  flex-shrink: 0;
+  width: 24px;
+  text-align: center;
+  padding: 2px 0;
+  line-height: 1;
+}
+
+/* ============= 最終CTA ============= */
+.final {
+  padding: 120px 24px 100px;
+  background: var(--ink);
+  color: var(--paper-light);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.final-inner { max-width: 760px; margin: 0 auto; position: relative; }
+
+.final-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--vermilion);
+  margin-bottom: 24px;
+}
+
+.final h2 {
+  font-family: var(--font-jp-serif);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 32px;
+  color: var(--paper-light);
+}
+
+.final p {
+  font-size: clamp(15px, 1.7vw, 17px);
+  line-height: 2;
+  color: rgba(244, 236, 220, 0.8);
+  margin-bottom: 48px;
+}
+
+.final-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--vermilion);
+  color: var(--paper-light);
+  padding: 24px 56px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-radius: 4px;
+  box-shadow: 0 8px 30px rgba(181, 70, 46, 0.4);
+  transition: all 0.3s;
+}
+.final-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(181, 70, 46, 0.55);
+  background: var(--vermilion-deep);
+}
+
+.final-note {
+  margin-top: 32px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: rgba(244, 236, 220, 0.5);
+}
+
+/* ============= フッター ============= */
+.footer {
+  background: var(--paper-deep);
+  padding: 40px 24px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  border-top: 1px solid var(--border);
+}
+.footer-org {
+  font-family: var(--font-jp);
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+/* ============= スクロールアニメ ============= */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* スマホ調整 */
+@media (max-width: 640px) {
+  .hero { padding: 100px 24px 60px; }
+  .hero-cta-area { flex-direction: column; align-items: flex-start; }
+  .cta-primary { width: 100%; justify-content: center; }
+  .hero-stamps { margin-top: 56px; gap: 24px; }
+  .call { padding: 80px 24px; }
+  .scheme { padding: 80px 24px 60px; }
+  .gear-item { padding: 28px 24px; }
+  .mission { padding: 80px 24px; }
+  .who { padding: 80px 24px; }
+  .partners { padding: 80px 24px; }
+  .faq { padding: 80px 24px; }
+  .final { padding: 80px 24px 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============= ヘッダー ============= -->
+<header class="header">
+  <div class="logo">
+    <span class="logo-mark">N</span>
+    NEXT&nbsp;AVENGERS
+  </div>
+  <a href="#entry" class="header-cta">エントリー</a>
+</header>
+
+<!-- ============= ヒーロー ============= -->
+<section class="hero">
+  <svg class="hero-map-bg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- 等高線 -->
+    <g fill="none" stroke="#2C2418" stroke-width="0.8">
+      <path d="M-50,200 Q200,150 400,220 T800,180 T1200,240 T1500,200"/>
+      <path d="M-50,280 Q200,230 400,300 T800,260 T1200,320 T1500,280"/>
+      <path d="M-50,360 Q200,310 400,380 T800,340 T1200,400 T1500,360"/>
+      <path d="M-50,440 Q200,390 400,460 T800,420 T1200,480 T1500,440"/>
+      <path d="M-50,520 Q200,470 400,540 T800,500 T1200,560 T1500,520"/>
+      <path d="M-50,600 Q200,550 400,620 T800,580 T1200,640 T1500,600"/>
+      <path d="M-50,680 Q200,630 400,700 T800,660 T1200,720 T1500,680"/>
+    </g>
+    <!-- コンパス -->
+    <g transform="translate(1180, 140)" stroke="#B5462E" fill="none" stroke-width="1.2">
+      <circle cx="0" cy="0" r="58"/>
+      <circle cx="0" cy="0" r="42" opacity="0.5"/>
+      <line x1="0" y1="-58" x2="0" y2="58"/>
+      <line x1="-58" y1="0" x2="58" y2="0"/>
+      <polygon points="0,-48 8,0 0,48 -8,0" fill="#B5462E" stroke="none" opacity="0.6"/>
+      <text x="0" y="-66" text-anchor="middle" font-family="DM Mono" font-size="13" fill="#B5462E" stroke="none">N</text>
+    </g>
+    <!-- スポット印 -->
+    <g fill="#B5462E" opacity="0.6">
+      <circle cx="240" cy="380" r="4"/>
+      <circle cx="580" cy="520" r="4"/>
+      <circle cx="920" cy="440" r="4"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-tag">RECRUITMENT&nbsp;/&nbsp;TOYOTA-CITY</div>
+
+    <h1 class="hero-title">
+      <span class="accent">未踏</span>の現場へ、<br>
+      装備一式と1ヶ月を持って<br>
+      潜り込め。
+      <span class="small">ものづくりアベンジャーズが贈る、若き探検家のための冒険ファンド。</span>
+    </h1>
+
+    <p class="hero-sub">
+      豊田市の中小製造業には、まだ言葉になっていない現場の課題が眠っている。<br>
+      その現場に、1ヶ月、潜る。装備はClaude Codeとアクセス権、そして時間。<br>
+      何を持ち帰るかは、君次第。
+    </p>
+
+    <div class="hero-cta-area">
+      <a href="#entry" class="cta-primary">
+        エントリーする
+        <svg width="20" height="14" viewBox="0 0 20 14" fill="none">
+          <path d="M1 7H19M19 7L13 1M19 7L13 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <div class="cta-meta">
+        最低保証 <strong>¥50,000</strong> ／ 期間 1ヶ月 ／ 募集 若干名
+      </div>
+    </div>
+
+    <div class="hero-stamps">
+      <div class="stamp">
+        <div class="stamp-label">DURATION</div>
+        <div class="stamp-value">1<span class="unit">ヶ月</span></div>
+      </div>
+      <div class="stamp">
+        <div class="stamp-label">GUARANTEED</div>
+        <div class="stamp-value">¥50,000<span class="unit">〜</span></div>
+      </div>
+      <div class="stamp">
+        <div class="stamp-label">IF&nbsp;CONTINUED</div>
+        <div class="stamp-value">¥200K<span class="unit">〜/月</span></div>
+      </div>
+      <div class="stamp">
+        <div class="stamp-label">FIELD</div>
+        <div class="stamp-value">豊田市<span class="unit">中小製造業</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 呼びかけ ============= -->
+<section class="call">
+  <div class="call-inner">
+    <span class="call-label">— A&nbsp;CALL&nbsp;FOR&nbsp;EXPLORERS</span>
+    <h2 class="call-title fade-in">
+      経験は浅くていい。<br>
+      時間と熱意と行動力がある若者へ。
+    </h2>
+    <div class="call-body fade-in">
+      <p>豊田市の中小製造業には、ベテランでも踏み入れない現場の課題が山のようにある。技術の継承、業務の非効率、人手不足、現場の暗黙知。<strong>それを解きにいくべきベテラン人材ほど、実は「初対面の中小企業に飛び込む」ことに腰が引ける</strong>。</p>
+      <p>だから先に、君が行く。<br>
+        日報なし、指示なし、決められた成果物なし。<strong>1ヶ月、現場に潜って、何かを持って帰ってくる</strong>。それだけ。</p>
+      <p>提供するのは、装備一式と、最低保証額と、現場へのアクセス権。<br>
+        やりきれば5万円。<strong>もし「これは買いたい」と中小企業が言うものを持ち帰れたら、その瞬間から君はプロ単価で続けられる</strong>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 仕組み ============= -->
+<section class="scheme">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="num">— THE&nbsp;EXPEDITION&nbsp;PROTOCOL</span>
+      <h2>1ヶ月の冒険、その行程</h2>
+    </div>
+
+    <div class="scheme-flow">
+      <div class="flow-step fade-in">
+        <div class="flow-num" data-label="STEP&nbsp;01">01</div>
+        <div class="flow-body">
+          <h3>装備を受け取る</h3>
+          <p>Claude Code のアカウント、活動資金の上限、豊田市の中小製造業へのアクセス権、そして1ヶ月の時間。</p>
+          <div class="detail">
+            運営から「ここに行ってこい」とは言わない。複数の受け入れ先候補を提示するので、自分で選ぶ。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step fade-in">
+        <div class="flow-num" data-label="STEP&nbsp;02">02</div>
+        <div class="flow-body">
+          <h3>現場に潜る</h3>
+          <p>1ヶ月、その現場に通う。必要なら近くに泊まる。誰と話すか、何を見るか、何を作るかは、全部自分で決める。</p>
+          <div class="detail">
+            日報も週報もない。ただし週1回、雑談する時間と、困った時に駆け込める相手だけは用意する。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step fade-in">
+        <div class="flow-num" data-label="STEP&nbsp;03">03</div>
+        <div class="flow-body">
+          <h3>持ち帰る</h3>
+          <p>1ヶ月の最後、自分が掴んだ現場の課題と、それを基に作った「動くもの」を持ち帰る。最低この2点が揃えば、保証額¥50,000を支払う。</p>
+          <div class="detail">
+            形は問わない。レポートでも、試作品でも、AIで動かしたツールでもいい。ただし「動く」ことだけは譲らない。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step fade-in">
+        <div class="flow-num" data-label="STEP&nbsp;04">04</div>
+        <div class="flow-body">
+          <h3>審査される</h3>
+          <p>持ち帰ったものを「これは買いたい」と言う中小企業が、現実に存在するか。たった一つの判断軸。</p>
+          <div class="detail">
+            買い手がいれば、続ける。プロ単価で。買い手がいなければ、保証額で完結。1ヶ月の経験と人脈は、君のものとして残る。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 装備一覧 ============= -->
+<section class="gear">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="num">— EXPEDITION&nbsp;KIT</span>
+      <h2>君に渡す、4つの装備</h2>
+    </div>
+
+    <div class="gear-list">
+      <div class="gear-item fade-in">
+        <div class="gear-code">KIT&nbsp;01</div>
+        <div class="gear-content">
+          <h3>Claude Code</h3>
+          <p>世界最先端のコーディングAIエージェント。経験では勝てなくても、これを持っていれば「動くもの」を作れる。1ヶ月、自由に使い倒せ。</p>
+        </div>
+      </div>
+      <div class="gear-item fade-in">
+        <div class="gear-code">KIT&nbsp;02</div>
+        <div class="gear-content">
+          <h3>現場へのアクセス権</h3>
+          <p>豊田市の中小製造業。普通の若者が一人で工場の門を叩いても入れない場所。「この子を1ヶ月遊ばせていい」と運営が握った現場。</p>
+        </div>
+      </div>
+      <div class="gear-item fade-in">
+        <div class="gear-code">KIT&nbsp;03</div>
+        <div class="gear-content">
+          <h3>活動資金の上限</h3>
+          <p>交通費、宿泊費、必要な機材費。「これだけは使っていい」という枠を渡す。あとは自分で何にいくら使うかを決める。</p>
+        </div>
+      </div>
+      <div class="gear-item fade-in">
+        <div class="gear-code">KIT&nbsp;04</div>
+        <div class="gear-content">
+          <h3>1ヶ月の時間</h3>
+          <p>「これをやれ」と言われない時間。これが、たぶん一番貴重。何をするかを自分で決めることが、このプログラムの本体。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 任務（最低保証ライン） ============= -->
+<section class="mission">
+  <div class="mission-card fade-in">
+    <div class="mission-stamp">
+      <div class="yen">¥50,000</div>
+      <div class="label">GUARANTEED</div>
+    </div>
+    <div class="mission-head">
+      <div class="label">— MINIMUM&nbsp;DELIVERABLE</div>
+      <h2>最低限の任務、たった2つ。</h2>
+    </div>
+
+    <p class="mission-intro">
+      1ヶ月の最後に、この2つを揃えて持ち帰る。揃えば、保証額¥50,000を支払う。<br>
+      中身の質は問わない。型を満たすかだけを問う。
+    </p>
+
+    <div class="mission-list">
+      <div class="mission-item">
+        <div class="mission-num">01</div>
+        <div>
+          <h4>現場の課題を、言語化して持ち帰る</h4>
+          <p>その工場で実際に何が起きているのか。何が困っているのか。誰が、どの工程で、どんな手間を抱えているのか。固有名詞ベースで、外の人間が読んでわかる形に書き出す。</p>
+        </div>
+      </div>
+      <div class="mission-item">
+        <div class="mission-num">02</div>
+        <div>
+          <h4>その課題に対する、自分なりのアイデアを「動く形」で構築する</h4>
+          <p>レポートでも、試作品でも、AIで動かしたツールでも、エクセルマクロでも。形は問わない。ただし、頭の中のアイデアではなく、誰かが触れて動くものであること。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mission-footer">
+      ※ この2点が揃えば最低保証¥50,000は確定。<br>
+      ※ それを超える「いいもの」が出たかは、次のステージゲートで問う。
+    </div>
+  </div>
+</section>
+
+<!-- ============= ステージゲート ============= -->
+<section class="gate">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="num">— STAGE&nbsp;GATE</span>
+      <h2>続けるか、終わるか。<br>判断軸は、たった一つ。</h2>
+    </div>
+
+    <div class="gate-question fade-in">
+      <div class="q">「これは買いたい」と言う中小企業が、現実にいるか？</div>
+      <div class="ans">— 受け入れ先と同じ会社でなくてもいい。他社でもいい。<br>運営の好みでは決めない。市場が決める。</div>
+    </div>
+
+    <div class="gate-grid">
+      <div class="gate-card yes fade-in">
+        <span class="gate-tag">CONTINUE</span>
+        <h3>YES の場合</h3>
+        <p>その瞬間から、君はバイトではなくプロ。月20〜30万円の単価で、対価を払って継続契約する。</p>
+        <ul>
+          <li>対価ベースで継続契約</li>
+          <li>次の現場の紹介</li>
+          <li>本体「ものづくりアベンジャーズ」への接続</li>
+          <li>同じ手口で別の地域・テーマへ横展開</li>
+        </ul>
+      </div>
+
+      <div class="gate-divider">
+        <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="#7A6F5C" stroke-width="1" stroke-dasharray="3 3"/>
+          <path d="M14 20H26M26 20L21 15M26 20L21 25" stroke="#2C2418" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="gate-card no fade-in">
+        <span class="gate-tag">COMPLETE</span>
+        <h3>NO の場合</h3>
+        <p>保証額¥50,000で1ヶ月は完結。お互い恨みっこなし。ただし、君が手にしたものは残る。</p>
+        <ul>
+          <li>豊田市の中小製造業ネットワーク</li>
+          <li>Claude Code を実戦で使った経験</li>
+          <li>現場の課題を言語化した自分の成果物</li>
+          <li>次の1ヶ月、別の場所で再挑戦できる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= こんな君を ============= -->
+<section class="who">
+  <div class="who-inner">
+    <div class="section-head fade-in">
+      <span class="num">— WHO&nbsp;WE&nbsp;LOOK&nbsp;FOR</span>
+      <h2>こんな君を、待っている。</h2>
+    </div>
+
+    <div class="who-grid fade-in">
+      <div class="who-col yes">
+        <h3><span class="mark">YES</span> こういう人</h3>
+        <ul>
+          <li>経験は浅いが、熱意と時間と行動力がある</li>
+          <li>「現場」が好き、または興味がある</li>
+          <li>AIツールに抵抗がない（経験は問わない）</li>
+          <li>1ヶ月、まとまった時間が取れる</li>
+          <li>自分で課題を見つけて、自分で動ける</li>
+          <li>「割のいいバイト」感覚で応募しても全然OK</li>
+        </ul>
+      </div>
+      <div class="who-col no">
+        <h3><span class="mark">NO</span> 求めていない人</h3>
+        <ul>
+          <li>「正解」を教えてもらいたい人</li>
+          <li>研修プログラムを期待している人</li>
+          <li>日報・週報がないと動けない人</li>
+          <li>1ヶ月、片手間でやりたい人</li>
+          <li>失敗するのが怖い人</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 受け入れ・スポンサー向け ============= -->
+<section class="partners">
+  <div class="partners-inner">
+    <div class="partners-head">
+      <div class="label">— FOR&nbsp;COMPANIES&nbsp;&&nbsp;SPONSORS</div>
+      <h2>受け入れ企業・スポンサー企業の方へ</h2>
+    </div>
+
+    <div class="partners-grid">
+      <div class="partners-card fade-in">
+        <h3><span class="num">01</span>受け入れる側へ</h3>
+        <p>5万円のバイトの子が1ヶ月、現場に通う。過剰な期待は要りません。日報も成果報告も求めません。受け入れていただくだけで、貴社の現場課題が外部から読める形で言語化されて残ります。続きを買うかどうかは、ものを見てから決められます。</p>
+      </div>
+      <div class="partners-card fade-in">
+        <h3><span class="num">02</span>スポンサーする側へ</h3>
+        <p>若者の越境留学と、地域中小製造業の課題言語化を、1人月5万円という小さな単位で支援できる仕組みです。「成果が出るまで払わない」のではなく「最低限の挑戦は保証する」設計。自社の若手を送り込むオプションも検討可能です。</p>
+      </div>
+    </div>
+
+    <div class="partners-cta">
+      <a href="#entry">
+        詳しい仕組みや受け入れ・協賛のご相談はこちら
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+          <path d="M1 6H15M15 6L10 1M15 6L10 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section class="faq">
+  <div class="container">
+    <div class="section-head fade-in">
+      <span class="num">— FREQUENTLY&nbsp;ASKED</span>
+      <h2>よくある質問</h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item fade-in">
+        <div class="faq-q">学生でも応募できますか？</div>
+        <div class="faq-a">できます。むしろ歓迎します。1ヶ月まとまった時間が取れるなら、社会人でも、休職中でも、第二新卒でも構いません。</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">プログラミングの経験は必要ですか？</div>
+        <div class="faq-a">必須ではありません。Claude Code を渡すので、未経験でも「動くもの」を作れます。むしろAIに抵抗がない柔軟さの方が大事です。</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">「動く形」のレベルはどこまで？</div>
+        <div class="faq-a">「誰かが触れて動く」ことが最低ライン。完成度・クオリティは問いません。むしろ完成より、現場の課題に紐づいているかを重視します。</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">何の業界の知識もないが、大丈夫？</div>
+        <div class="faq-a">むしろそれがいい。業界の常識を知らないからこそ見える課題があります。聞いて、見て、書く。それを1ヶ月やればOKです。</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">複数の現場に行くこともできますか？</div>
+        <div class="faq-a">最初は1社に絞ることを推奨します。1ヶ月で複数の現場を浅く回るより、1社の現場に深く潜る方が、出てくるものが厚くなります。</div>
+      </div>
+      <div class="faq-item fade-in">
+        <div class="faq-q">豊田市まで通うのが大変なのですが？</div>
+        <div class="faq-a">活動資金の中に交通費・宿泊費を含めて使えます。地元の方も、市外から1ヶ月だけ来る方も歓迎です。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= 最終CTA ============= -->
+<section class="final" id="entry">
+  <svg class="final-bg" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#F4ECDC" stroke-width="0.8">
+      <path d="M-50,150 Q200,100 400,170 T800,130 T1200,190 T1500,150"/>
+      <path d="M-50,260 Q200,210 400,280 T800,240 T1200,300 T1500,260"/>
+      <path d="M-50,370 Q200,320 400,390 T800,350 T1200,410 T1500,370"/>
+      <path d="M-50,480 Q200,430 400,500 T800,460 T1200,520 T1500,480"/>
+      <path d="M-50,590 Q200,540 400,610 T800,570 T1200,630 T1500,590"/>
+    </g>
+  </svg>
+  <div class="final-inner">
+    <div class="final-label">— BEGIN&nbsp;YOUR&nbsp;EXPEDITION</div>
+    <h2>装備を渡す。<br>あとは、君次第。</h2>
+    <p>
+      最低保証¥50,000。1ヶ月の時間。Claude Code。豊田市の現場への切符。<br>
+      この4つで、君は何を持ち帰るか。
+    </p>
+    <a href="mailto:info@example.com" class="final-cta">
+      エントリーする
+      <svg width="22" height="14" viewBox="0 0 22 14" fill="none">
+        <path d="M1 7H21M21 7L15 1M21 7L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </a>
+    <div class="final-note">所要時間 約2分 ／ 折り返し3営業日以内に連絡</div>
+  </div>
+</section>
+
+<!-- ============= フッター ============= -->
+<footer class="footer">
+  <div class="footer-org">一般社団法人 ものづくりアベンジャーズ</div>
+  <div>NEXT AVENGERS PROGRAM ／ TOYOTA-CITY ／ 2026</div>
+</footer>
+
+<script>
+// スクロール連動フェードイン
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
