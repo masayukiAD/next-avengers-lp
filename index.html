@@ -40,7 +40,7 @@
   --font-num: 'DM Sans', sans-serif;
   --font-mono: 'DM Mono', monospace;
 
-  --fs-hero: clamp(34px, 6.5vw, 76px);
+  --fs-hero: clamp(30px, 4.6vw, 62px);
   --fs-section: clamp(26px, 4vw, 40px);
   --fs-body: clamp(15px, 1.6vw, 17px);
   --fs-small: clamp(12px, 1.3vw, 13px);
@@ -154,31 +154,57 @@ body::before {
 /* ============= ファーストビュー ============= */
 .hero {
   min-height: 100vh;
-  padding: 140px 24px 80px;
+  padding: 140px 0 80px;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+  background-image:
+    linear-gradient(
+      98deg,
+      var(--paper) 0%,
+      rgba(244, 236, 220, 0.96) 30%,
+      rgba(244, 236, 220, 0.72) 48%,
+      rgba(244, 236, 220, 0.25) 70%,
+      rgba(244, 236, 220, 0.05) 90%,
+      rgba(244, 236, 220, 0) 100%
+    ),
+    url('hero.jpg');
+  background-size: cover, cover;
+  background-position: center, center center;
+  background-repeat: no-repeat;
 }
 
-/* 古地図風の等高線（SVG背景） */
-.hero-map-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0.18;
-  pointer-events: none;
+.hero-frame {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content {
-  max-width: 900px;
-  margin: 0 auto;
+  max-width: 620px;
   position: relative;
   z-index: 2;
   width: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(244, 236, 220, 0.94) 0%,
+        rgba(244, 236, 220, 0.86) 55%,
+        rgba(244, 236, 220, 0.78) 100%
+      ),
+      url('hero.jpg');
+    background-position: center, center center;
+  }
+  .hero-content { max-width: 100%; }
 }
 
 .hero-tag {
@@ -1044,7 +1070,7 @@ body::before {
 
 /* スマホ調整 */
 @media (max-width: 640px) {
-  .hero { padding: 100px 24px 60px; }
+  .hero { padding: 100px 0 60px; }
   .hero-cta-area { flex-direction: column; align-items: flex-start; }
   .cta-primary { width: 100%; justify-content: center; }
   .hero-stamps { margin-top: 56px; gap: 24px; }
@@ -1072,41 +1098,14 @@ body::before {
 
 <!-- ============= ヒーロー ============= -->
 <section class="hero">
-  <svg class="hero-map-bg" viewBox="0 0 1400 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-    <!-- 等高線 -->
-    <g fill="none" stroke="#2C2418" stroke-width="0.8">
-      <path d="M-50,200 Q200,150 400,220 T800,180 T1200,240 T1500,200"/>
-      <path d="M-50,280 Q200,230 400,300 T800,260 T1200,320 T1500,280"/>
-      <path d="M-50,360 Q200,310 400,380 T800,340 T1200,400 T1500,360"/>
-      <path d="M-50,440 Q200,390 400,460 T800,420 T1200,480 T1500,440"/>
-      <path d="M-50,520 Q200,470 400,540 T800,500 T1200,560 T1500,520"/>
-      <path d="M-50,600 Q200,550 400,620 T800,580 T1200,640 T1500,600"/>
-      <path d="M-50,680 Q200,630 400,700 T800,660 T1200,720 T1500,680"/>
-    </g>
-    <!-- コンパス -->
-    <g transform="translate(1180, 140)" stroke="#B5462E" fill="none" stroke-width="1.2">
-      <circle cx="0" cy="0" r="58"/>
-      <circle cx="0" cy="0" r="42" opacity="0.5"/>
-      <line x1="0" y1="-58" x2="0" y2="58"/>
-      <line x1="-58" y1="0" x2="58" y2="0"/>
-      <polygon points="0,-48 8,0 0,48 -8,0" fill="#B5462E" stroke="none" opacity="0.6"/>
-      <text x="0" y="-66" text-anchor="middle" font-family="DM Mono" font-size="13" fill="#B5462E" stroke="none">N</text>
-    </g>
-    <!-- スポット印 -->
-    <g fill="#B5462E" opacity="0.6">
-      <circle cx="240" cy="380" r="4"/>
-      <circle cx="580" cy="520" r="4"/>
-      <circle cx="920" cy="440" r="4"/>
-    </g>
-  </svg>
-
+  <div class="hero-frame">
   <div class="hero-content">
     <div class="hero-tag">RECRUITMENT&nbsp;/&nbsp;TOYOTA-CITY</div>
 
     <h1 class="hero-title">
       <span class="accent">未踏</span>の現場へ、<br>
-      装備一式と1ヶ月を持って<br>
-      潜り込め。
+      装備一式と1ヶ月を、<br>
+      持って潜り込め。
       <span class="small">ものづくりアベンジャーズが贈る、若き探検家のための冒険ファンド。</span>
     </h1>
 
@@ -1146,6 +1145,7 @@ body::before {
         <div class="stamp-value">豊田市<span class="unit">中小製造業</span></div>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
